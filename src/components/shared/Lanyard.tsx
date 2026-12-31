@@ -33,24 +33,73 @@ interface LanyardProps {
   transparent?: boolean
 }
 
+function ResponsiveCamera({
+  isMobile,
+  isTablet,
+  basePosition,
+}: {
+  isMobile: boolean
+  isTablet: boolean
+  basePosition: [number, number, number]
+}) {
+  const { camera } = useThree()
+
+  useEffect(() => {
+    const targetZ = isMobile ? 30.5 : isTablet ? 24 : basePosition[2]
+    const targetX = isMobile ? 0 : isTablet ? 0 : basePosition[0]
+    camera.position.set(targetX, basePosition[1], targetZ)
+    camera.lookAt(0, 0, 0)
+    camera.updateProjectionMatrix()
+  }, [camera, isMobile, isTablet, basePosition])
+
+  return null
+}
+
 export default function Lanyard({
-  position = [0, 0, 30],
+  position = [0, 0, 20],
   gravity = [0, -40, 0],
   fov = 20,
   transparent = true,
 }: LanyardProps) {
+  const [viewportWidth, setViewportWidth] = useState<number>(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1440,
+  )
+
+  useEffect(() => {
+    const handleResize = () => setViewportWidth(window.innerWidth)
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
+  const isMobile = viewportWidth < 640
+  const isTablet = viewportWidth >= 640 && viewportWidth < 1024
+  const layoutKey = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'
+
   return (
-    <div className="relative z-0 w-full h-screen flex justify-center items-center transform scale-100 origin-center">
+    <div className="relative z-0 w-full h-[100svh] flex justify-center items-center transform scale-100 origin-center">
       <Canvas
-        camera={{ position, fov }}
+        camera={{
+          position: [
+            isMobile || isTablet ? 0 : position[0],
+            position[1],
+            isMobile ? 30.5 : isTablet ? 24 : position[2],
+          ],
+          fov,
+        }}
         gl={{ alpha: transparent }}
+        style={{ touchAction: 'pan-y' }}
         onCreated={({ gl }) =>
           gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1)
         }
       >
+        <ResponsiveCamera
+          isMobile={isMobile}
+          isTablet={isTablet}
+          basePosition={position}
+        />
         <ambientLight intensity={Math.PI} />
-        <Physics gravity={gravity} timeStep={1 / 60}>
-          <Band />
+        <Physics key={layoutKey} gravity={gravity} timeStep={1 / 60}>
+          <Band isMobile={isMobile} isTablet={isTablet} />
         </Physics>
         <Environment blur={0.75}>
           <Lightformer
@@ -90,9 +139,16 @@ export default function Lanyard({
 interface BandProps {
   maxSpeed?: number
   minSpeed?: number
+  isMobile?: boolean
+  isTablet?: boolean
 }
 
-function Band({ maxSpeed = 50, minSpeed = 0 }: BandProps) {
+function Band({
+  maxSpeed = 50,
+  minSpeed = 0,
+  isMobile = false,
+  isTablet = false,
+}: BandProps) {
   // Using "any" for refs since the exact types depend on Rapier's internals
   const band = useRef<any>(null)
   const fixed = useRef<any>(null)
@@ -141,9 +197,8 @@ function Band({ maxSpeed = 50, minSpeed = 0 }: BandProps) {
   ])
 
   useEffect(() => {
-    // Wake up bodies on mount
     const timer = setTimeout(() => {
-      [card, j1, j2, j3, fixed].forEach((ref) => ref.current?.wakeUp())
+      ;[card, j1, j2, j3, fixed].forEach((ref) => ref.current?.wakeUp())
     }, 100)
     return () => clearTimeout(timer)
   }, [])
@@ -198,8 +253,11 @@ function Band({ maxSpeed = 50, minSpeed = 0 }: BandProps) {
   curve.curveType = 'chordal'
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping
 
-  const groupX = width < 768 ? 0.9 : 1.95
-  const groupY = 6.05
+  // Position the hanging card directly above the letters "Port" of "Portfolio"
+  const groupX = isMobile ? -0.78 : isTablet ? -1.15 : -1.55
+  const groupY = isMobile ? 6.8 : isTablet ? 6.25 : 6.05
+  const cardScale = 2.25
+  const strapWidth = isMobile ? 0.9 : 1
 
   return (
     <>
@@ -245,7 +303,7 @@ function Band({ maxSpeed = 50, minSpeed = 0 }: BandProps) {
         >
           <CuboidCollider args={[0.8, 1.125, 0.01]} />
           <group
-            scale={2.25}
+            scale={cardScale}
             position={[0, -1.2, -0.05]}
             onPointerOver={() => hover(true)}
             onPointerOut={() => hover(false)}
@@ -290,7 +348,7 @@ function Band({ maxSpeed = 50, minSpeed = 0 }: BandProps) {
           useMap
           map={texture}
           repeat={[-4, 1]}
-          lineWidth={1}
+          lineWidth={strapWidth}
         />
       </mesh>
     </>

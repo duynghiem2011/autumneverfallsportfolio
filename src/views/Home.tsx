@@ -8,9 +8,7 @@ import { cn } from '@/utils'
 
 import videos from '../../data.json'
 
-const TABS = [
-  { id: 'all', label: 'Film & TVC Production' },
-] as const
+const TABS = [{ id: 'all', label: 'Film & TVC Production' }] as const
 
 type TabType = (typeof TABS)[number]['id']
 
@@ -56,7 +54,7 @@ const Home = () => {
           if (show) return
           setShow(entry.isIntersecting)
         },
-        { threshold: 0.2 },
+        { threshold: 0.01, rootMargin: '180px 0px' },
       )
 
       observer.observe(targetEl)
@@ -72,19 +70,19 @@ const Home = () => {
   return (
     <>
       <SparkleBackground />
-      <div className="mt-4 relative z-10">
+      <div className="relative z-10">
         <div className="w-full">
-          <div className="relative min-h-screen flex items-center justify-center w-full">
+          <div className="relative min-h-[100svh] flex items-center justify-center w-full">
             {/* 3D Lanyard layer */}
-            <div className="absolute z-[9999] right-0 top-0 w-full pointer-events-none">
+            <div className="absolute z-[9999] inset-0 w-full pointer-events-none">
               <div className="w-full h-full pointer-events-auto">
-                <Lanyard position={[5, 0, 20]} gravity={[0, -40, 0]} />
+                <Lanyard position={[0, 0, 20]} gravity={[0, -40, 0]} />
               </div>
             </div>
 
             {/* Hero Artistic Typography & Social Links */}
             <div
-              className="relative z-[10000] flex flex-col items-center justify-center group cursor-pointer px-4 translate-y-20 sm:translate-y-24"
+              className="relative z-[10000] flex flex-col items-center justify-center group cursor-pointer px-4 translate-y-16 sm:translate-y-24 max-w-full"
               onMouseEnter={openSocials}
               onMouseLeave={scheduleHideSocials}
               onClick={() => {
@@ -96,37 +94,39 @@ const Home = () => {
               }}
             >
               <h1
-                className="portfolio-art-title select-none transition-transform duration-500 group-hover:scale-[1.02]"
+                className="portfolio-art-title select-none transition-transform duration-500 group-hover:scale-[1.02] text-center"
                 style={{
-                  fontSize: 'clamp(5.2rem, 15.5vw, 13.5rem)',
+                  fontSize: 'clamp(4.4rem, 15.5vw, 13.5rem)',
                 }}
               >
                 Portfolio
               </h1>
 
-              <p className="portfolio-art-subtitle text-sm sm:text-base md:text-lg mt-8 sm:mt-10 select-none opacity-85">
-                Võ Mai Thảo Nguyên ✦ Film &amp; TVC Production
+              <p className="portfolio-art-subtitle text-xs sm:text-base md:text-lg mt-6 sm:mt-10 select-none opacity-85 text-center leading-relaxed">
+                Võ Mai Thảo Nguyên{' '}
+                <span className="inline-block mx-0.5">✦</span> Film &amp; TVC
+                Production
               </p>
 
-              {/* Continuous hover bridge + Social Media Links Floating Bar */}
+              {/* Continuous hover bridge + Social Media Links Floating Bar (always visible on mobile, hover-revealed on desktop) */}
               <div
                 className={cn(
-                  'absolute top-full left-1/2 -translate-x-1/2 pt-4 sm:pt-5 z-[10002] transition-all duration-300 ease-out select-none',
+                  'mt-5 sm:mt-0 sm:absolute sm:top-full sm:left-1/2 sm:-translate-x-1/2 sm:pt-5 z-[10002] transition-all duration-300 ease-out select-none',
                   showSocials
                     ? 'opacity-100 translate-y-0 pointer-events-auto'
-                    : 'opacity-0 translate-y-2 pointer-events-none',
+                    : 'opacity-100 translate-y-0 pointer-events-auto sm:opacity-0 sm:translate-y-2 sm:pointer-events-none',
                 )}
                 onMouseEnter={openSocials}
                 onMouseLeave={scheduleHideSocials}
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex items-center gap-3 sm:gap-4 py-2 px-4 sm:px-5 rounded-full bg-[#2d1b24]/90 backdrop-blur-xl border border-white/25 shadow-2xl whitespace-nowrap">
+                <div className="flex items-center gap-2.5 sm:gap-4 py-1.5 sm:py-2 px-3.5 sm:px-5 rounded-full bg-[#2d1b24]/90 backdrop-blur-xl border border-white/25 shadow-2xl whitespace-nowrap">
                   {/* Facebook Link */}
                   <a
                     href="https://www.facebook.com/vomaithaonguyen"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/fb flex items-center gap-2 px-2.5 py-1.5 rounded-full hover:bg-white/10 transition-colors"
+                    className="group/fb flex items-center gap-2 px-2 sm:px-2.5 py-1.5 rounded-full hover:bg-white/10 transition-colors"
                     title="Facebook: Võ Mai Thảo Nguyên"
                   >
                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#1877F2] text-white flex items-center justify-center shadow-md group-hover/fb:scale-110 transition-transform">
@@ -146,7 +146,7 @@ const Home = () => {
                     href="https://www.instagram.com/autumneverfalls/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/insta flex items-center gap-2 px-2.5 py-1.5 rounded-full hover:bg-white/10 transition-colors"
+                    className="group/insta flex items-center gap-2 px-2 sm:px-2.5 py-1.5 rounded-full hover:bg-white/10 transition-colors"
                     title="Instagram: @autumneverfalls"
                   >
                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white flex items-center justify-center shadow-md group-hover/insta:scale-110 transition-transform">
@@ -161,9 +161,20 @@ const Home = () => {
                 </div>
               </div>
             </div>
+
+            {/* Subtle scroll hint on mobile */}
+            <div className="sm:hidden absolute bottom-5 left-1/2 -translate-x-1/2 z-[10000] pointer-events-none flex flex-col items-center gap-1 opacity-55">
+              <span
+                className="text-[11px] tracking-[0.2em] uppercase text-[#6b3c52]"
+                style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+              >
+                Scroll
+              </span>
+              <span className="text-xs text-[#6b3c52] animate-bounce">↓</span>
+            </div>
           </div>
 
-          <div id="targetShow" className="h-4" />
+          <div id="targetShow" className="h-2" />
           <CSSTransition
             mountOnEnter
             unmountOnExit
@@ -172,8 +183,8 @@ const Home = () => {
             in={show}
             classNames="fade"
           >
-            <div ref={videoRef} className="w-full px-1 sm:px-2 pb-12">
-              <div className="mb-6 flex flex-wrap items-center gap-5 sm:gap-8 select-none">
+            <div ref={videoRef} className="w-full px-2 sm:px-3 pb-12 pt-4">
+              <div className="mb-5 sm:mb-6 flex flex-wrap items-center gap-5 sm:gap-8 select-none">
                 {TABS.map((tab) => (
                   <button
                     key={tab.id}
@@ -196,7 +207,7 @@ const Home = () => {
                   </button>
                 ))}
               </div>
-              <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 pb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4 pb-6">
                 {filteredVideos.map((item) => (
                   <Card key={item.videoId} item={item} />
                 ))}
@@ -271,8 +282,8 @@ const Card = ({ item }: { item: any }) => {
         />
       )}
 
-      {/* Subtle hover caption overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-250 flex flex-col justify-end p-3.5 pointer-events-none">
+      {/* Clean caption overlay: subtly visible on mobile touch screens, hover-revealed on desktop */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-250 flex flex-col justify-end p-3 sm:p-3.5 pointer-events-none">
         <span className="inline-block w-fit mb-1 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-white/90 text-[#2d1b24]">
           {roleBadge}
         </span>

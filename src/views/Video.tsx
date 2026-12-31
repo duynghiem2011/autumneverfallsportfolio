@@ -53,19 +53,19 @@ const Video = () => {
         style={{ backgroundColor: theme.bg }}
       />
 
-      <div className="w-full md:max-w-[1100px] flex flex-col justify-start items-start mx-auto px-4 sm:px-6">
-        <div className="w-full flex items-center justify-between gap-4 mb-8">
+      <div className="w-full md:max-w-[1100px] flex flex-col justify-start items-start mx-auto px-3 sm:px-6">
+        <div className="w-full flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8">
           <Link
             to="/"
-            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full transition-all duration-300 shadow-sm border hover:shadow-md hover:bg-white/95"
+            className="group inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-300 shadow-sm border hover:shadow-md hover:bg-white/95"
             style={{
               color: theme.text,
               backgroundColor: 'rgba(255, 255, 255, 0.85)',
               borderColor: 'rgba(255, 255, 255, 0.95)',
             }}
           >
-            <IconArrowRight2 className="w-6 h-6 !rotate-90 transition-transform duration-300 group-hover:-translate-x-1" />
-            <span className="font-semibold text-base tracking-wide">
+            <IconArrowRight2 className="w-5 h-5 sm:w-6 sm:h-6 !rotate-90 transition-transform duration-300 group-hover:-translate-x-1" />
+            <span className="font-semibold text-sm sm:text-base tracking-wide">
               Back to home
             </span>
           </Link>
@@ -75,7 +75,7 @@ const Video = () => {
               href={(video as any).facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 shadow-sm border hover:shadow-md hover:bg-white/95"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 shadow-sm border hover:shadow-md hover:bg-white/95"
               style={{
                 color: theme.text,
                 backgroundColor: 'rgba(255, 255, 255, 0.75)',
@@ -119,21 +119,21 @@ const Video = () => {
           </div>
         )}
 
-        <div className="mt-8 w-full">
+        <div className="mt-6 sm:mt-8 w-full">
           {/* Project Role Badges */}
           {roles.length > 0 && (
-            <div className="flex flex-wrap items-center gap-3 mb-4">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-3.5 sm:mb-4">
               {roles.map((role, idx) => (
                 <div
                   key={idx}
-                  className="inline-flex items-center px-4 py-2 rounded-xl text-base md:text-lg font-bold tracking-wider uppercase shadow-md bg-white/95 backdrop-blur-md border transition-all"
+                  className="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-base md:text-lg font-bold tracking-wider uppercase shadow-md bg-white/95 backdrop-blur-md border transition-all"
                   style={{
                     color: theme.role,
                     borderColor: `${theme.role}35`,
                   }}
                 >
                   <span
-                    className="w-2.5 h-2.5 rounded-full mr-2.5 shrink-0"
+                    className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full mr-2 sm:mr-2.5 shrink-0"
                     style={{ backgroundColor: theme.role }}
                   />
                   {role}
@@ -144,7 +144,7 @@ const Video = () => {
 
           {/* Project Title */}
           <h1
-            className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight leading-snug"
+            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight leading-snug"
             style={{ color: theme.text }}
           >
             {video?.title}

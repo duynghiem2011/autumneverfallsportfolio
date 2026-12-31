@@ -47,8 +47,14 @@ body {
 .portfolio-art-subtitle {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.12em;
   color: #6b3c52;
+}
+
+@media (min-width: 640px) {
+  .portfolio-art-subtitle {
+    letter-spacing: 0.22em;
+  }
 }
 
 @keyframes gentleTwinkle {
