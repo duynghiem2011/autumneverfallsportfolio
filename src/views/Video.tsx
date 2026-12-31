@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { IconArrowRight2 } from '@/assets/svg'
@@ -14,11 +14,12 @@ const defaultTheme = {
 
 const Video = () => {
   const { id } = useParams()
-  const [video, setVideo] = useState<(typeof videos)[0]>()
+  const video = useMemo(
+    () => videos.find((item) => item.videoId === id),
+    [id],
+  )
 
   useEffect(() => {
-    const found = videos.find((item) => item.videoId === id)
-    setVideo(found)
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [id])
 
