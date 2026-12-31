@@ -1,5 +1,50 @@
 [
   {
+    "videoId": "20SMWQzkeAI",
+    "title": "CANVA EDUCATION THEMATIC TVC 2026 | TRỢ THỦ SỐ HOÁ - DẠY TỐT, HỌC HAY",
+    "description": "PA: VÕ MAI THẢO NGUYÊN",
+    "category": "pa",
+    "type": "youtube",
+    "gif": "/previews/20SMWQzkeAI.gif",
+    "facebookUrl": "https://www.facebook.com/share/v/1FwvxCWkmv/",
+    "theme": {
+      "bg": "#CCFBF1",
+      "text": "#134E4A",
+      "role": "#0D9488"
+    }
+  },
+  {
+    "videoId": "canva_short_film_2026",
+    "title": "CANVA EDUCATION SHORT FILM PACKAGE 2026 | KHI SÁNG TẠO DẪN LỐI TỚI GIÁO DỤC",
+    "description": "PA: VÕ MAI THẢO NGUYÊN",
+    "category": "pa",
+    "type": "video",
+    "src": "/videos/canva_short_film_2026.mp4",
+    "thumb": "/previews/canva_short_film_2026_thumb.jpg",
+    "gif": "/previews/canva_short_film_2026.gif",
+    "facebookUrl": "https://www.facebook.com/share/v/1M5PdTRBse/",
+    "theme": {
+      "bg": "#EDE9FE",
+      "text": "#2E1065",
+      "role": "#7C3AED"
+    }
+  },
+  {
+    "videoId": "-WqT0XLG-tE",
+    "title": "VIETCOMBANK x QUÁN NHÀ HAHA | Bro Công Nam & Vietcombank Visa Haha Collection",
+    "description": "PA: VÕ MAI THẢO NGUYÊN",
+    "category": "pa",
+    "type": "youtube",
+    "thumb": "/previews/-WqT0XLG-tE_thumb.jpg",
+    "gif": "/previews/-WqT0XLG-tE.gif",
+    "facebookUrl": "https://www.facebook.com/share/v/1RKRFb2Vrv/",
+    "theme": {
+      "bg": "#DCFCE7",
+      "text": "#14532D",
+      "role": "#15803D"
+    }
+  },
+  {
     "videoId": "truyen_dang_ke_hoa",
     "title": "TRUYỀN ĐĂNG KẾ HỎA | Trọng Bình Cổ Đăng — Chiến Lược Truyền Thông Tích Hợp (VLU)",
     "description": "PRODUCER: VÕ MAI THẢO NGUYÊN\nEXECUTIVE PRODUCER: VÕ MAI THẢO NGUYÊN",
@@ -61,36 +106,6 @@
     }
   },
   {
-    "videoId": "20SMWQzkeAI",
-    "title": "CANVA EDUCATION THEMATIC TVC 2026 | TRỢ THỦ SỐ HOÁ - DẠY TỐT, HỌC HAY",
-    "description": "PA: VÕ MAI THẢO NGUYÊN",
-    "category": "pa",
-    "type": "youtube",
-    "gif": "/previews/20SMWQzkeAI.gif",
-    "facebookUrl": "https://www.facebook.com/share/v/1FwvxCWkmv/",
-    "theme": {
-      "bg": "#CCFBF1",
-      "text": "#134E4A",
-      "role": "#0D9488"
-    }
-  },
-  {
-    "videoId": "canva_short_film_2026",
-    "title": "CANVA EDUCATION SHORT FILM PACKAGE 2026 | KHI SÁNG TẠO DẪN LỐI TỚI GIÁO DỤC",
-    "description": "PA: VÕ MAI THẢO NGUYÊN",
-    "category": "pa",
-    "type": "video",
-    "src": "/videos/canva_short_film_2026.mp4",
-    "thumb": "/previews/canva_short_film_2026_thumb.jpg",
-    "gif": "/previews/canva_short_film_2026.gif",
-    "facebookUrl": "https://www.facebook.com/share/v/1M5PdTRBse/",
-    "theme": {
-      "bg": "#EDE9FE",
-      "text": "#2E1065",
-      "role": "#7C3AED"
-    }
-  },
-  {
     "videoId": "viettel_5g_capcut",
     "title": "VIETTEL 5G x CAPCUT BUNDLE x CONGB | 3 BUMPER VIDEOS",
     "description": "PA: VÕ MAI THẢO NGUYÊN",
@@ -104,21 +119,6 @@
       "bg": "#FFE4E6",
       "text": "#881337",
       "role": "#E11D48"
-    }
-  },
-  {
-    "videoId": "-WqT0XLG-tE",
-    "title": "VIETCOMBANK x QUÁN NHÀ HAHA | Bro Công Nam & Vietcombank Visa Haha Collection",
-    "description": "PA: VÕ MAI THẢO NGUYÊN",
-    "category": "pa",
-    "type": "youtube",
-    "thumb": "/previews/-WqT0XLG-tE_thumb.jpg",
-    "gif": "/previews/-WqT0XLG-tE.gif",
-    "facebookUrl": "https://www.facebook.com/share/v/1RKRFb2Vrv/",
-    "theme": {
-      "bg": "#DCFCE7",
-      "text": "#14532D",
-      "role": "#15803D"
     }
   },
   {
