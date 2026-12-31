@@ -50,3 +50,27 @@ body {
   letter-spacing: 0.22em;
   color: #6b3c52;
 }
+
+@keyframes gentleTwinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: var(--star-max-opacity, 0.72);
+    transform: scale(1.12);
+  }
+}
+
+.pastel-star {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.25;
+  animation-name: gentleTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: opacity, transform;
+}

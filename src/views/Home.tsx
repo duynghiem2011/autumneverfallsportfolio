@@ -3,14 +3,13 @@ import { Link } from 'react-router-dom'
 import { CSSTransition } from 'react-transition-group'
 
 import Lanyard from '@/components/shared/Lanyard'
+import SparkleBackground from '@/components/shared/SparkleBackground'
 import { cn } from '@/utils'
 
 import videos from '../../data.json'
 
 const TABS = [
-  { id: 'all', label: 'Production' },
-  { id: 'producer_ep', label: 'Producer & EP' },
-  { id: 'pa', label: 'PA' },
+  { id: 'all', label: 'Film & TVC Production' },
 ] as const
 
 type TabType = (typeof TABS)[number]['id']
@@ -40,18 +39,13 @@ const Home = () => {
   }, [show])
 
   const filteredVideos = useMemo(() => {
-    if (activeTab === 'producer_ep') {
-      return videos.filter((item) => item.category === 'producer_ep')
-    }
-    if (activeTab === 'pa') {
-      return videos.filter((item) => item.category === 'pa')
-    }
     return videos
-  }, [activeTab])
+  }, [])
 
   return (
     <>
-      <div className="mt-4">
+      <SparkleBackground />
+      <div className="mt-4 relative z-10">
         <div className="w-full">
           <div className="relative min-h-screen flex items-center justify-center w-full">
             {/* 3D Lanyard layer */}
@@ -78,7 +72,7 @@ const Home = () => {
               </h1>
 
               <p className="portfolio-art-subtitle text-sm sm:text-base md:text-lg mt-8 sm:mt-10 select-none opacity-85">
-                Võ Mai Thảo Nguyên ✦ Film Production
+                Võ Mai Thảo Nguyên ✦ Film &amp; TVC Production
               </p>
 
               {/* Social Media Links Floating Bar on Hover / Click */}
