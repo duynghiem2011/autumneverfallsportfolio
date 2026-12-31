@@ -1,0 +1,52 @@
+@import url('../src/assets/styles/app.css');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  background-color: #ffd6e0;
+  background-image: radial-gradient(
+    ellipse 85% 75% at 50% 42%,
+    #fff0f4 0%,
+    #ffd6e2 56%,
+    #fbc8d8 100%
+  );
+  background-attachment: fixed;
+  color: #2d1b24;
+  min-height: 100vh;
+}
+
+@keyframes dreamyFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.portfolio-art-title {
+  font-family: 'Pinyon Script', 'Cormorant Garamond', cursive;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  color: #2d1b24;
+  text-shadow:
+    0 2px 18px rgba(255, 255, 255, 0.72),
+    0 10px 34px rgba(190, 75, 125, 0.16);
+  animation: dreamyFloat 6s ease-in-out infinite;
+}
+
+.portfolio-art-subtitle {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  letter-spacing: 0.22em;
+  color: #6b3c52;
+}
